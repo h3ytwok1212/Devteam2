@@ -1,137 +1,260 @@
+/* ตั้งค่าพื้นฐานและตัวแปรสี */
+:root {
+    --bg-dark: #090d16;
+    --card-bg: rgba(17, 25, 40, 0.85);
+    --neon-green: #00f5a0;
+    --neon-blue: #00d9f5;
+    --text-main: #ffffff;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(15, 23, 42, 0.7);
+    --border-color: rgba(255, 255, 255, 0.12);
+}
 
-/* ตั้งค่าพื้นฐาน */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #dbeafe, #eff6ff, #f8fafc);
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(0, 245, 160, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 217, 245, 0.12) 0%, transparent 40%);
+    color: var(--text-main);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 40px 15px;
-    color: #334155;
+    padding: 30px 15px;
 }
 
-/* กล่องฟอร์ม */
-body > div {
-    background: #ffffff;
+/* กล่องฟอร์มหลัก (Glassmorphism) */
+.form-container {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
     width: 100%;
-    max-width: 550px;
-    padding: 35px 40px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(30, 64, 175, 0.12);
-    border-top: 5px solid #2563eb;
+    max-width: 560px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                0 0 25px rgba(0, 245, 160, 0.08);
+    position: relative;
+    overflow: hidden;
 }
 
-/* หัวข้อ */
-h1 {
+/* แถบไฟนีออนด้านบนสุดของการ์ด */
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+}
+
+/* หัวข้อฟอร์ม */
+.header-section {
     text-align: center;
-    color: #1d4ed8;
-    font-size: 25px;
-    font-weight: bold;
-    line-height: 1.5;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
-/* ป้ายกำกับ */
-label {
+.badge {
     display: inline-block;
-    font-size: 14px;
+    background: rgba(0, 245, 160, 0.15);
+    color: var(--neon-green);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #334155;
-    margin-bottom: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 245, 160, 0.3);
 }
 
-/* ช่องกรอกข้อมูล */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffffff, var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+}
+
+/* จัดกลุ่มช่องกรอกข้อมูล */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label.field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* สไตล์ของ Input และ Select */
 input[type="text"],
 input[type="number"],
 input[type="tel"],
 input[type="email"],
 select {
     width: 100%;
-    height: 45px;
-    padding: 0 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    background: #f8fafc;
-    color: #334155;
-    font-size: 14px;
+    padding: 13px 16px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: all 0.3s ease;
     outline: none;
-    transition: 0.25s;
 }
 
-/* เมื่อคลิกช่องกรอก */
+input::placeholder {
+    color: #475569;
+}
+
 input:focus,
 select:focus {
-    border-color: #2563eb;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 0 3px rgba(0, 245, 160, 0.18);
+    background: rgba(15, 23, 42, 0.95);
 }
 
-/* เพศ */
-input[type="radio"] {
-    accent-color: #2563eb;
+/* ปรับแต่งลูกศร Dropdown */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f5a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
     cursor: pointer;
-    margin-right: 4px;
 }
 
-/* ระยะห่าง */
-form br {
-    line-height: 2;
+select option {
+    background-color: #0f172a;
+    color: #ffffff;
 }
 
-/* ปุ่ม */
+/* ช่องกรอกอายุที่มีคำว่า "ปี" ต่อท้าย */
+.input-with-unit {
+    position: relative;
+}
+
+.input-with-unit span {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* ตกแต่งปุ่มเลือกเพศ (Radio) */
+.radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.radio-option {
+    position: relative;
+}
+
+.radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.radio-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.radio-option input[type="radio"]:checked + .radio-tile {
+    background: rgba(0, 245, 160, 0.15);
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    box-shadow: 0 0 15px rgba(0, 245, 160, 0.2);
+}
+
+/* กลุ่มปุ่ม Submit และ Reset */
+.button-group {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-top: 32px;
+}
+
 button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.25s;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    transition: all 0.3s ease;
+    border: none;
+    letter-spacing: 0.5px;
 }
 
-/* เอฟเฟกต์ปุ่ม */
-button:hover {
-    background: #1e40af;
+button[type="submit"] {
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+    color: #050a14;
+    box-shadow: 0 8px 20px -5px rgba(0, 245, 160, 0.4);
+}
+
+button[type="submit"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 12px 25px -5px rgba(0, 245, 160, 0.6);
+    filter: brightness(1.08);
 }
 
-/* ปุ่มยกเลิก */
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
 button[type="reset"] {
-    background: #e2e8f0;
-    color: #475569;
-    box-shadow: none;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
 }
 
 button[type="reset"]:hover {
-    background: #cbd5e1;
+    background: rgba(255, 71, 87, 0.1);
+    border-color: #ff4757;
+    color: #ff4757;
 }
 
-/* มือถือ */
-@media (max-width: 600px) {
-    body {
-        padding: 20px 12px;
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 480px) {
+    .form-container {
+        padding: 28px 20px;
     }
-
-    body > div {
-        padding: 25px 20px;
+    .form-row, .button-group {
+        grid-template-columns: 1fr;
     }
-
     h1 {
-        font-size: 21px;
-    }
-
-    button {
-        padding: 11px 17px;
+        font-size: 1.5rem;
     }
 }
